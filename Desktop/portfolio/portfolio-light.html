@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Sudip Pandey — Portfolio</title>
+<meta name="description" content="Sudip Pandey — CSIT Student, AI/ML & Cybersecurity Enthusiast, Prompt Engineer, Future Cloud Engineer"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f8fafc; --bg2:#f1f5f9; --bg3:#ffffff; --bg4:#e2e8f0;
+  --accent:#0284c7; --accent-l:#e0f2fe; --accent2:#0ea5e9;
+  --green:#16a34a; --green-l:#dcfce7;
+  --purple:#6d28d9; --purple-l:#ede9fe;
+  --pink:#be185d; --pink-l:#fce7f3;
+  --border:#e2e8f0; --border2:#cbd5e1;
+  --text:#0f172a; --text2:#475569; --text3:#94a3b8;
+  --sw:64px; --tr:.2s cubic-bezier(.4,0,.2,1);
+  --sh:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);
+  --shm:0 4px 16px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.05);
+  --shl:0 10px 32px rgba(0,0,0,.10),0 4px 12px rgba(0,0,0,.06);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:14px;line-height:1.6;overflow-x:hidden;}
+::selection{background:rgba(2,132,199,.15);color:var(--accent);}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+
+.dot-grid{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(circle,#cbd5e1 1px,transparent 1px);
+  background-size:28px 28px;opacity:.5;}
+.layout{display:flex;min-height:100vh;position:relative;z-index:1;}
+
+/* SIDEBAR */
+.sidebar{width:var(--sw);background:var(--bg3);border-right:1px solid var(--border);
+  box-shadow:var(--sh);position:fixed;top:0;left:0;bottom:0;
+  display:flex;flex-direction:column;align-items:center;padding:18px 0 20px;z-index:200;gap:4px;}
+.s-logo{width:36px;height:36px;border-radius:9px;
+  background:linear-gradient(135deg,var(--accent),var(--purple));
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:#fff;margin-bottom:20px;box-shadow:var(--shm);}
+.ni{width:44px;height:44px;border-radius:10px;border:1px solid transparent;
+  background:transparent;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;position:relative;transition:background var(--tr),border-color var(--tr);color:var(--text3);}
+.ni svg{width:18px;height:18px;}
+.ni:hover{background:var(--accent-l);border-color:#bae6fd;color:var(--accent);}
+.ni.active{background:var(--accent-l);border-color:#7dd3fc;color:var(--accent);box-shadow:0 0 0 3px rgba(2,132,199,.1);}
+.ni .tip{position:absolute;left:52px;background:var(--text);color:#fff;font-size:11px;
+  padding:4px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;
+  transition:opacity .15s;font-family:'Fira Code',monospace;}
+.ni:hover .tip{opacity:1;}
+
+.main{margin-left:var(--sw);flex:1;min-height:100vh;}
+.section{display:none;min-height:100vh;padding:48px 52px;animation:sIn .3s ease both;}
+.section.active{display:block;}
+@keyframes sIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* HEADERS */
+.stag{font-family:'Fira Code',monospace;font-size:11px;color:var(--accent);
+  letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;font-weight:500;}
+.stitle{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:10px;}
+.stitle em{color:var(--accent);font-style:normal;}
+.sdiv{width:40px;height:2.5px;background:linear-gradient(90deg,var(--accent),var(--purple));
+  border-radius:2px;margin-bottom:40px;margin-top:12px;}
+
+/* HOME */
+.hw{display:flex;flex-direction:column;justify-content:center;min-height:100vh;max-width:720px;}
+
+/* AVATAR */
+.avatar-wrap{position:relative;width:110px;height:110px;margin-bottom:28px;}
+.avatar-ring{position:absolute;inset:-4px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--purple));
+  animation:spinRing 6s linear infinite;}
+@keyframes spinRing{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+.avatar-ring-inner{position:absolute;inset:2px;border-radius:50%;background:var(--bg);z-index:1;}
+.avatar-img{position:absolute;inset:6px;border-radius:50%;overflow:hidden;z-index:2;
+  background:linear-gradient(135deg,var(--accent-l),var(--purple-l));
+  display:flex;align-items:center;justify-content:center;}
+.avatar-img img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.avatar-initials{font-family:'Fira Code',monospace;font-size:26px;font-weight:700;
+  color:var(--accent);letter-spacing:-1px;user-select:none;}
+.avatar-status{position:absolute;bottom:6px;right:6px;width:14px;height:14px;
+  background:var(--green);border:2px solid var(--bg);border-radius:50%;z-index:3;
+  box-shadow:0 0 6px rgba(22,163,74,.4);}
+.hbadge{display:inline-flex;align-items:center;gap:8px;background:var(--green-l);
+  border:1px solid #bbf7d0;color:var(--green);padding:5px 14px;border-radius:20px;
+  font-family:'Fira Code',monospace;font-size:11px;letter-spacing:.1em;margin-bottom:24px;
+  width:fit-content;font-weight:500;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.hname{font-size:clamp(48px,7vw,78px);font-weight:800;letter-spacing:-.04em;
+  line-height:1;margin-bottom:14px;color:var(--text);}
+.hname span{color:var(--accent);}
+.hrole{font-family:'Fira Code',monospace;font-size:clamp(13px,1.6vw,16px);
+  color:var(--text2);margin-bottom:20px;min-height:24px;}
+.hrole .ty{color:var(--accent);font-weight:500;}
+.cur{display:inline-block;width:2px;height:1em;background:var(--accent);
+  vertical-align:middle;animation:blink 1s infinite;margin-left:1px;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.hdesc{color:var(--text2);font-size:15px;line-height:1.8;max-width:520px;margin-bottom:36px;}
+.hdesc strong{color:var(--text);}
+.brow{display:flex;gap:12px;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:8px;
+  font-size:13px;font-weight:600;border:none;transition:all var(--tr);font-family:'Inter',sans-serif;cursor:pointer;}
+.btn-p{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(2,132,199,.3);}
+.btn-p:hover{background:var(--accent2);box-shadow:0 4px 16px rgba(2,132,199,.4);transform:translateY(-1px);}
+.btn-g{background:var(--bg3);color:var(--text);border:1px solid var(--border2);box-shadow:var(--sh);}
+.btn-g:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);}
+.btn-gr{background:var(--green-l);color:var(--green);border:1px solid #bbf7d0;}
+.btn-gr:hover{background:#bbf7d0;transform:translateY(-1px);}
+.hmeta{display:flex;gap:32px;margin-top:48px;flex-wrap:wrap;
+  padding-top:32px;border-top:1px solid var(--border);}
+.mstat .num{font-size:28px;font-weight:800;color:var(--accent);line-height:1;}
+.mstat .lbl{font-size:11px;color:var(--text3);margin-top:3px;
+  font-family:'Fira Code',monospace;letter-spacing:.08em;text-transform:uppercase;}
+
+/* CARDS */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px;}
+.card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;
+  padding:24px;box-shadow:var(--sh);transition:border-color var(--tr),box-shadow var(--tr),transform var(--tr);}
+.card:hover{border-color:var(--border2);box-shadow:var(--shm);transform:translateY(-1px);}
+.ctitle{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;
+  color:var(--accent);margin-bottom:14px;font-family:'Fira Code',monospace;
+  display:flex;align-items:center;gap:7px;}
+.ctitle svg{width:13px;height:13px;}
+.card p{color:var(--text2);font-size:13px;line-height:1.8;}
+.card p strong{color:var(--text);}
+.tlist{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+.tag{font-size:11px;font-family:'Fira Code',monospace;padding:4px 11px;border-radius:5px;
+  background:var(--accent-l);border:1px solid #bae6fd;color:var(--accent);font-weight:500;}
+.tag.g{background:var(--green-l);border-color:#bbf7d0;color:var(--green);}
+.tag.p{background:var(--purple-l);border-color:#ddd6fe;color:var(--purple);}
+
+/* TIMELINE */
+.tl{max-width:680px;position:relative;}
+.tl::before{content:'';position:absolute;left:19px;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom,var(--accent),var(--purple),transparent);}
+.tli{display:flex;gap:28px;margin-bottom:36px;}
+.tld{width:39px;height:39px;border-radius:50%;background:var(--bg3);
+  border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;z-index:1;color:var(--accent);box-shadow:0 0 0 4px var(--accent-l);}
+.tld svg{width:15px;height:15px;}
+.tlb{background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:22px;flex:1;box-shadow:var(--sh);}
+.tlb h3{font-size:16px;font-weight:700;margin-bottom:4px;color:var(--text);}
+.tlm{font-family:'Fira Code',monospace;font-size:11px;color:var(--accent);
+  margin-bottom:12px;letter-spacing:.05em;font-weight:500;}
+.tlb p{color:var(--text2);font-size:13px;line-height:1.7;margin-bottom:14px;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{font-size:11px;padding:3px 9px;border-radius:4px;background:var(--bg2);
+  border:1px solid var(--border);color:var(--text3);font-family:'Fira Code',monospace;}
+
+/* SKILLS */
+.sgrid{max-width:960px;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.skc{background:var(--bg3);border:1px solid var(--border);border-radius:14px;
+  padding:24px;box-shadow:var(--sh);}
+.sktitle{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--text2);margin-bottom:18px;font-family:'Fira Code',monospace;
+  display:flex;align-items:center;gap:7px;}
+.sktitle svg{width:14px;height:14px;color:var(--accent);}
+.skr{margin-bottom:14px;}
+.sktop{display:flex;justify-content:space-between;margin-bottom:6px;}
+.skn{font-size:13px;color:var(--text);font-weight:500;}
+.skv{font-size:11px;color:var(--text3);font-family:'Fira Code',monospace;}
+.skt{height:4px;background:var(--bg2);border-radius:2px;overflow:hidden;border:1px solid var(--border);}
+.skf{height:100%;width:0;border-radius:2px;transition:width 1.1s cubic-bezier(.4,0,.2,1);}
+
+/* PROJECTS */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;max-width:1040px;}
+.pc{background:var(--bg3);border:1px solid var(--border);border-radius:14px;
+  padding:24px;box-shadow:var(--sh);
+  transition:border-color var(--tr),transform var(--tr),box-shadow var(--tr);position:relative;}
+.pc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--purple));
+  border-radius:14px 14px 0 0;opacity:0;transition:opacity var(--tr);}
+.pc:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:var(--shl);}
+.pc:hover::before{opacity:1;}
+.pnum{font-family:'Fira Code',monospace;font-size:10px;color:var(--text3);
+  letter-spacing:.12em;margin-bottom:12px;text-transform:uppercase;}
+.ptitle{font-size:15px;font-weight:700;margin-bottom:8px;color:var(--text);}
+.pdesc{font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:14px;}
+.stack{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;}
+.st{font-size:10px;padding:3px 8px;border-radius:4px;background:var(--accent-l);
+  border:1px solid #bae6fd;color:var(--accent);font-family:'Fira Code',monospace;font-weight:500;}
+.plinks{display:flex;gap:12px;}
+.pl{font-size:11px;font-family:'Fira Code',monospace;color:var(--text3);
+  display:flex;align-items:center;gap:5px;transition:color var(--tr);font-weight:500;}
+.pl:hover{color:var(--accent);}
+.pl svg{width:12px;height:12px;}
+
+/* LEADERSHIP */
+.lc{max-width:680px;background:var(--bg3);border:1px solid var(--border);
+  border-radius:16px;padding:36px;box-shadow:var(--shm);position:relative;}
+.lc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--purple));border-radius:16px 16px 0 0;}
+.lrole{display:inline-flex;align-items:center;gap:6px;background:var(--accent-l);
+  border:1px solid #7dd3fc;color:var(--accent);padding:4px 14px;border-radius:5px;
+  font-size:11px;font-family:'Fira Code',monospace;letter-spacing:.08em;
+  text-transform:uppercase;margin-bottom:18px;font-weight:600;}
+.lc h2{font-size:24px;font-weight:800;letter-spacing:-.03em;margin-bottom:6px;color:var(--text);}
+.lorg{font-family:'Fira Code',monospace;font-size:12px;color:var(--accent);margin-bottom:20px;font-weight:500;}
+.lc>p{color:var(--text2);font-size:13px;line-height:1.8;margin-bottom:24px;}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.li{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px;}
+.lit{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px;
+  display:flex;align-items:center;gap:6px;}
+.lit svg{width:12px;height:12px;color:var(--accent);}
+.li p{font-size:11px;color:var(--text3);line-height:1.6;}
+
+/* JOURNEY */
+.jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;max-width:1000px;}
+.jc{background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:18px;box-shadow:var(--sh);transition:border-color var(--tr),transform var(--tr),box-shadow var(--tr);}
+.jc:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:var(--shm);}
+.jnum{font-family:'Fira Code',monospace;font-size:22px;font-weight:700;
+  color:var(--bg4);line-height:1;margin-bottom:10px;}
+.jc h4{font-size:13px;font-weight:600;margin-bottom:5px;color:var(--text);}
+.jc p{font-size:11px;color:var(--text3);line-height:1.6;}
+.js{display:inline-flex;align-items:center;gap:5px;margin-top:10px;
+  font-size:10px;font-family:'Fira Code',monospace;letter-spacing:.06em;
+  text-transform:uppercase;padding:3px 8px;border-radius:4px;font-weight:600;}
+.jd{background:var(--green-l);border:1px solid #bbf7d0;color:var(--green);}
+.jp{background:var(--accent-l);border:1px solid #bae6fd;color:var(--accent);}
+.jn{background:var(--purple-l);border:1px solid #ddd6fe;color:var(--purple);}
+
+/* CONTENT */
+.cctop{max-width:560px;margin-bottom:36px;}
+.cctop h3{font-size:19px;font-weight:700;margin-bottom:10px;color:var(--text);}
+.cctop p{color:var(--text2);font-size:14px;line-height:1.8;}
+.ccgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;max-width:840px;}
+.ccc{background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:22px;box-shadow:var(--sh);transition:border-color var(--tr),transform var(--tr),box-shadow var(--tr);}
+.ccc:hover{border-color:#ddd6fe;transform:translateY(-2px);box-shadow:var(--shm);}
+.cci{width:36px;height:36px;border-radius:8px;background:var(--purple-l);
+  border:1px solid #ddd6fe;display:flex;align-items:center;justify-content:center;
+  margin-bottom:14px;color:var(--purple);}
+.cci svg{width:16px;height:16px;}
+.ccc h4{font-size:13px;font-weight:700;margin-bottom:7px;color:var(--text);}
+.ccc p{font-size:12px;color:var(--text3);line-height:1.7;}
+.ccvis{max-width:640px;margin-top:28px;
+  background:linear-gradient(135deg,var(--purple-l),var(--accent-l));
+  border:1px solid #ddd6fe;border-radius:14px;padding:26px;}
+.ccvis h4{font-size:11px;font-weight:700;color:var(--purple);margin-bottom:8px;
+  font-family:'Fira Code',monospace;text-transform:uppercase;letter-spacing:.12em;}
+.ccvis p{font-size:13px;color:var(--text2);line-height:1.8;}
+
+/* CONTACT */
+.conwrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:840px;}
+.clinks{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+.cl{display:flex;align-items:center;gap:14px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:10px;padding:14px 18px;
+  box-shadow:var(--sh);transition:border-color var(--tr),transform var(--tr),box-shadow var(--tr);color:var(--text);}
+.cl:hover{border-color:var(--accent);transform:translateX(4px);box-shadow:var(--shm);}
+.cli{width:34px;height:34px;border-radius:8px;background:var(--accent-l);
+  display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0;}
+.cli svg{width:15px;height:15px;}
+.cll{font-size:10px;color:var(--text3);font-family:'Fira Code',monospace;
+  letter-spacing:.08em;text-transform:uppercase;}
+.clv{font-size:13px;color:var(--accent);margin-top:1px;font-weight:600;}
+.fg{margin-bottom:14px;}
+.fl{display:block;font-size:11px;font-family:'Fira Code',monospace;color:var(--text3);
+  letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;font-weight:500;}
+.fi{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;
+  padding:11px 14px;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;
+  outline:none;transition:border-color var(--tr),box-shadow var(--tr);resize:vertical;box-shadow:var(--sh);}
+.fi:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(2,132,199,.1);}
+.fi::placeholder{color:var(--text3);}
+textarea.fi{min-height:110px;}
+.fsend{width:100%;padding:12px;border:none;border-radius:8px;background:var(--accent);
+  color:#fff;font-size:13px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;
+  transition:all var(--tr);box-shadow:0 2px 8px rgba(2,132,199,.3);}
+.fsend:hover{background:var(--accent2);transform:translateY(-1px);box-shadow:0 4px 16px rgba(2,132,199,.4);}
+.okmsg{display:none;margin-top:12px;background:var(--green-l);border:1px solid #bbf7d0;
+  border-radius:8px;padding:12px 16px;color:var(--green);font-size:13px;text-align:center;
+  font-family:'Fira Code',monospace;font-weight:500;}
+
+/* BOTTOM NAV */
+.bnav{display:none;position:fixed;bottom:0;left:0;right:0;
+  background:rgba(255,255,255,.97);backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);z-index:200;padding:6px 0;
+  justify-content:space-around;box-shadow:0 -4px 20px rgba(0,0,0,.06);}
+.bb{display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:none;border:none;color:var(--text3);padding:5px 6px;
+  border-radius:8px;transition:color var(--tr);}
+.bb svg{width:18px;height:18px;}
+.bb span{font-size:9px;font-family:'Fira Code',monospace;letter-spacing:.04em;}
+.bb.active{color:var(--accent);}
+
+@media(max-width:768px){
+  .sidebar{display:none;}.bnav{display:flex;}
+  .main{margin-left:0;padding-bottom:72px;}
+  .section{padding:28px 20px;}
+  .grid2,.sgrid,.conwrap{grid-template-columns:1fr;}
+  .lgrid{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .hmeta{gap:20px;}.pgrid{grid-template-columns:1fr;}
+  .brow{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+<div class="dot-grid"></div>
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<div class="s-logo">SP</div>
+<button class="ni active" onclick="go('home')" id="ni-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="tip">Home</span></button>
+<button class="ni" onclick="go('about')" id="ni-about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="tip">About</span></button>
+<button class="ni" onclick="go('education')" id="ni-education"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span class="tip">Education</span></button>
+<button class="ni" onclick="go('skills')" id="ni-skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="tip">Skills</span></button>
+<button class="ni" onclick="go('projects')" id="ni-projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="tip">Projects</span></button>
+<button class="ni" onclick="go('leadership')" id="ni-leadership"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span class="tip">Leadership</span></button>
+<button class="ni" onclick="go('journey')" id="ni-journey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="tip">Learning</span></button>
+<button class="ni" onclick="go('content')" id="ni-content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg><span class="tip">Content</span></button>
+<button class="ni" onclick="go('contact')" id="ni-contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="tip">Contact</span></button>
+</aside>
+
+<main class="main">
+
+<!-- HOME -->
+<section class="section active" id="home">
+<div class="hw">
+<!-- PHOTO: Replace the src below with your actual photo URL or file path e.g. src="photo.jpg" -->
+<div class="avatar-wrap">
+  <div class="avatar-ring"></div>
+  <div class="avatar-ring-inner"></div>
+  <div class="avatar-img">
+    <img id="avatar-photo" src="" alt="Sudip Pandey" style="display:none;" onload="this.style.display='block';document.getElementById('av-initials').style.display='none';"/>
+    <span class="avatar-initials" id="av-initials">SP</span>
+  </div>
+  <div class="avatar-status"></div>
+</div>
+<div class="hbadge"><span class="dot"></span>Available for Opportunities</div>
+<h1 class="hname">Sudip<br/><span>Pandey</span></h1>
+<div class="hrole"><span class="ty" id="typed"></span><span class="cur"></span></div>
+<p class="hdesc">A <strong>Computer Science student</strong> passionate about <strong>Cybersecurity, AI/ML, and Cloud Computing</strong> — building technical depth while growing as a <strong>content creator</strong> producing funny and engaging content.</p>
+<div class="brow">
+<button class="btn btn-p" onclick="go('projects')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>View Projects</button>
+<button class="btn btn-g" onclick="go('contact')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact Me</button>
+<a href="#" download class="btn btn-gr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Resume</a>
+</div>
+<div class="hmeta">
+<div class="mstat"><div class="num">5+</div><div class="lbl">Projects</div></div>
+<div class="mstat"><div class="num">3+</div><div class="lbl">Years Learning</div></div>
+<div class="mstat"><div class="num">8</div><div class="lbl">Tech Domains</div></div>
+<div class="mstat"><div class="num">NP</div><div class="lbl">Butwal, Nepal</div></div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+<div class="stag">// profile</div><h2 class="stitle">About <em>Me</em></h2><div class="sdiv"></div>
+<div class="grid2">
+<div class="card"><div class="ctitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Background</div>
+<p>Sudip Pandey is a <strong>CSIT student</strong> at <strong>Butwal Multiple Campus</strong>, Tribhuvan University, Nepal — building a strong technical foundation while actively exploring cybersecurity, AI/ML, and cloud computing to prepare for real-world tech challenges.</p></div>
+<div class="card"><div class="ctitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Details</div>
+<p><strong>University</strong> — Tribhuvan University<br/><strong>College</strong> — Butwal Multiple Campus<br/><strong>Location</strong> — Butwal-8, Sukkhanagar<br/><strong>Program</strong> — B.Sc. CSIT<br/><strong>Status</strong> — Currently Enrolled</p></div>
+<div class="card"><div class="ctitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Technical Interests</div>
+<div class="tlist"><span class="tag">Cybersecurity</span><span class="tag">AI / ML</span><span class="tag">Cloud Computing</span><span class="tag">Networking</span><span class="tag">Linux</span><span class="tag">Ethical Hacking</span><span class="tag">Prompt Engineering</span><span class="tag">Docker</span></div></div>
+<div class="card"><div class="ctitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>Creative &amp; Content</div>
+<div class="tlist"><span class="tag g">Content Creation</span><span class="tag g">Comedy / Humor</span><span class="tag p">Storytelling</span><span class="tag p">Social Media</span><span class="tag g">Engaging Videos</span><span class="tag p">Tech + Entertainment</span></div></div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" id="education">
+<div class="stag">// academic path</div><h2 class="stitle">Edu<em>cation</em></h2><div class="sdiv"></div>
+<div class="tl">
+<div class="tli"><div class="tld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+<div class="tlb"><h3>Bachelor in Computer Science &amp; IT</h3><div class="tlm">B.Sc. CSIT &middot; Tribhuvan University &middot; Butwal Multiple Campus &middot; Present</div>
+<p>Pursuing a comprehensive undergraduate degree with focus on programming fundamentals, system design, networking, and applied computing. Actively building projects and participating in tech communities.</p>
+<div class="chips"><span class="chip">Programming in C</span><span class="chip">Data Structures</span><span class="chip">Algorithms</span><span class="chip">Computer Networks</span><span class="chip">Operating Systems</span><span class="chip">DBMS</span><span class="chip">Software Engineering</span></div></div></div>
+<div class="tli"><div class="tld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
+<div class="tlb"><h3>Higher Secondary (+2) — Science</h3><div class="tlm">Deep Boarding High School &middot; Butwal-8, Sukkhanagar &middot; Completed</div>
+<p>Completed +2 in the Science stream with a strong focus on Mathematics and Computer Science. This period built a solid analytical foundation that directly inspired the pursuit of a CS degree.</p>
+<div class="chips"><span class="chip">Mathematics</span><span class="chip">Computer Science</span><span class="chip">Physics</span><span class="chip">Analytical Reasoning</span><span class="chip">Logic &amp; Problem Solving</span></div></div></div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+<div class="stag">// technical stack</div><h2 class="stitle">My <em>Skills</em></h2><div class="sdiv"></div>
+<div class="sgrid" id="sgrid">
+<div class="skc"><div class="sktitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Programming</div>
+<div class="skr"><div class="sktop"><span class="skn">C</span><span class="skv">75%</span></div><div class="skt"><div class="skf" data-w="75" style="background:linear-gradient(90deg,#0284c7,#0ea5e9)"></div></div></div>
+<div class="skr"><div class="sktop"><span class="skn">HTML / CSS</span><span class="skv">80%</span></div><div class="skt"><div class="skf" data-w="80" style="background:linear-gradient(90deg,#0284c7,#0ea5e9)"></div></div></div>
+<div class="skr"><div class="sktop"><span class="skn">JavaScript</span><span class="skv">60%</span></div><div class="skt"><div class="skf" data-w="60" style="background:linear-gradient(90deg,#0284c7,#0ea5e9)"></div></div></div>
+<div class="skr"><div class="sktop"><span class="skn">Basic React</span><span class="skv">40%</span></div><div class="skt"><div class="skf" data-w="40" style="background:linear-gradient(90deg,#0284c7,#0ea5e9)"></div></div></div>
+</div>
+<div class="skc"><div class="sktitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Cybersecurity</div>
+<div class="skr"><div class="sktop"><span class="skn">Kali Linux</span><span class="skv">65%</span></div><div class="skt"><div class="skf" data-w="65" style="background:linear-gradient(90deg,#16a34a,#15803d)"></div></div></div>
+<div class="skr"><div class="sktop"><span class="skn">TCP/IP &amp; DNS</span><span class="skv">70%</span></div><div class="skt"><div class="skf" data-w="70" style="background:linear-gradient(90deg,#16a34a,#15803d)"></div></div></div>
+<div class="skr"><div class="sktop"><span class="skn">WiFi Security</span><span class="skv">55%</span></div><div class="skt"><div class="skf" data-w="55" style="background:linear-gradient(90deg,#16a34a,#15803d)"></div></div></div>
+<div class="skr"><div class="sktop"><span class="skn">Ethical Hacking Fundamentals</span><span class="skv">60%</span></div><div class="skt"><div class="skf" data-w="60" style="background:linear-gradient(90deg,#16a34a,#15803d)"></div></div></div>
+</div>
+<div class="skc"><div class="sktitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Cloud &amp; DevOps</div>
+<div class="skr"><div class="sktop"><span class="skn">Cloud Computing</span><span class="skv">50%</span></div><div class="skt"><div class="skf" data-w="50" style="background:linear-gradient(90deg,#6d28d9,#7c3aed)"></div></div></div>
+<div class="skr"><div class="sktop"><span class="skn">AWS Basics</span><span class="skv">40%</span></div><div class="skt"><div class="skf" data-w="40" style="background:linear-gradient(90deg,#6d28d9,#7c3aed)"></div></div></div>
+<div class="skr"><div class="sktop"><span class="skn">Virtualization</span><span class="skv">55%</span></div><div class="skt"><div class="skf" data-w="55" style="background:linear-gradient(90deg,#6d28d9,#7c3aed)"></div></div></div>
+<div class="skr"><div class="sktop"><span class="skn">Docker (Learning)</span><span class="skv">25%</span></div><div class="skt"><div class="skf" data-w="25" style="background:linear-gradient(90deg,#6d28d9,#7c3aed)"></div></div></div>
+</div>
+<div class="skc"><div class="sktitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>AI / ML</div>
+<div class="skr"><div class="sktop"><span class="skn">AI Fundamentals</span><span class="skv">65%</span></div><div class="skt"><div class="skf" data-w="65" style="background:linear-gradient(90deg,#be185d,#9d174d)"></div></div></div>
+<div class="skr"><div class="sktop"><span class="skn">ML Basics</span><span class="skv">45%</span></div><div class="skt"><div class="skf" data-w="45" style="background:linear-gradient(90deg,#be185d,#9d174d)"></div></div></div>
+<div class="skr"><div class="sktop"><span class="skn">Prompt Engineering</span><span class="skv">80%</span></div><div class="skt"><div class="skf" data-w="80" style="background:linear-gradient(90deg,#be185d,#9d174d)"></div></div></div>
+<div class="skr"><div class="sktop"><span class="skn">AI-assisted Development</span><span class="skv">70%</span></div><div class="skt"><div class="skf" data-w="70" style="background:linear-gradient(90deg,#be185d,#9d174d)"></div></div></div>
+</div>
+<div class="skc"><div class="sktitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Tools</div>
+<div class="skr"><div class="sktop"><span class="skn">Git &amp; GitHub</span><span class="skv">70%</span></div><div class="skt"><div class="skf" data-w="70" style="background:linear-gradient(90deg,#0284c7,#0ea5e9)"></div></div></div>
+<div class="skr"><div class="sktop"><span class="skn">VS Code</span><span class="skv">85%</span></div><div class="skt"><div class="skf" data-w="85" style="background:linear-gradient(90deg,#0284c7,#0ea5e9)"></div></div></div>
+<div class="skr"><div class="sktop"><span class="skn">Linux Terminal</span><span class="skv">65%</span></div><div class="skt"><div class="skf" data-w="65" style="background:linear-gradient(90deg,#0284c7,#0ea5e9)"></div></div></div>
+<div class="skr"><div class="sktop"><span class="skn">VirtualBox</span><span class="skv">60%</span></div><div class="skt"><div class="skf" data-w="60" style="background:linear-gradient(90deg,#0284c7,#0ea5e9)"></div></div></div>
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+<div class="stag">// work</div><h2 class="stitle">Pro<em>jects</em></h2><div class="sdiv"></div>
+<div class="pgrid">
+<div class="pc"><div class="pnum">01 — Game Dev</div><div class="ptitle">Chrome Dino Game Modification</div>
+<p class="pdesc">A reworked version of the Chrome offline Dino game featuring custom mechanics, obstacle variations, difficulty scaling, and visual improvements.</p>
+<div class="stack"><span class="st">JavaScript</span><span class="st">HTML Canvas</span><span class="st">CSS</span></div>
+<div class="plinks"><a class="pl" href="https://github.com/sudip655" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub</a>
+<a class="pl" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Live Demo</a></div></div>
+<div class="pc"><div class="pnum">02 — Algorithm</div><div class="ptitle">Matrix Operations in C</div>
+<p class="pdesc">A C program implementing matrix arithmetic — addition, subtraction, multiplication, transpose, and determinant calculation with clean I/O handling.</p>
+<div class="stack"><span class="st">C</span><span class="st">Algorithms</span><span class="st">Linear Algebra</span></div>
+<div class="plinks"><a class="pl" href="https://github.com/sudip655" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub</a></div></div>
+<div class="pc"><div class="pnum">03 — Documentation</div><div class="ptitle">GitHub Learning Repository</div>
+<p class="pdesc">A curated public repository documenting learning progress — code snippets, mini-projects, and notes across programming, networking, and security topics.</p>
+<div class="stack"><span class="st">Git</span><span class="st">Markdown</span><span class="st">Documentation</span></div>
+<div class="plinks"><a class="pl" href="https://github.com/sudip655" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub</a></div></div>
+<div class="pc"><div class="pnum">04 — Security</div><div class="ptitle">Cybersecurity Learning Docs</div>
+<p class="pdesc">Structured notes and writeups covering ethical hacking fundamentals, Kali Linux tools, network security, and hands-on lab exercises.</p>
+<div class="stack"><span class="st">Kali Linux</span><span class="st">Networking</span><span class="st">Markdown</span></div>
+<div class="plinks"><a class="pl" href="https://github.com/sudip655" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub</a></div></div>
+<div class="pc"><div class="pnum">05 — AI Research</div><div class="ptitle">AI Prompt Engineering Lab</div>
+<p class="pdesc">A personal collection of prompt templates, experiments, and case studies exploring effective AI interaction patterns across development, writing, and reasoning tasks.</p>
+<div class="stack"><span class="st">Prompt Engineering</span><span class="st">AI</span><span class="st">Research</span></div>
+<div class="plinks"><a class="pl" href="https://github.com/sudip655" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub</a></div></div>
+</div>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="section" id="leadership">
+<div class="stag">// community</div><h2 class="stitle">Leader<em>ship</em></h2><div class="sdiv"></div>
+<div class="lc">
+<div class="lrole"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Active Role</div>
+<h2>Organizing Member</h2>
+<div class="lorg">Lumbini Tech Month &nbsp;&middot;&nbsp; Magh 1 &ndash; Falgun 2</div>
+<p>Served as an organizing member for <strong>Lumbini Tech Month</strong>, a regional technology awareness and promotion event that brought together students, developers, and tech enthusiasts from across the Lumbini province of Nepal.</p>
+<div class="lgrid">
+<div class="li"><div class="lit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Event Coordination</div><p>Planning schedules, logistics, and resource management across the event duration.</p></div>
+<div class="li"><div class="lit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Technical Sessions</div><p>Supporting speakers, organizing workshops, and coordinating technical demonstrations.</p></div>
+<div class="li"><div class="lit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Community Engagement</div><p>Connecting participants and fostering collaboration within the local tech community.</p></div>
+<div class="li"><div class="lit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Tech Promotion</div><p>Spreading technology awareness and inspiring youth across the Lumbini region.</p></div>
+</div></div>
+</section>
+
+<!-- JOURNEY -->
+<section class="section" id="journey">
+<div class="stag">// roadmap</div><h2 class="stitle">Learning <em>Journey</em></h2><div class="sdiv"></div>
+<div class="jgrid">
+<div class="jc"><div class="jnum">01</div><h4>Networking Fundamentals</h4><p>TCP/IP, DNS, ports, protocols, subnetting and packet analysis with Wireshark.</p><span class="js jd">Completed</span></div>
+<div class="jc"><div class="jnum">02</div><h4>Cybersecurity Basics</h4><p>Ethical hacking concepts, threat modeling, vulnerabilities, and defense strategies.</p><span class="js jd">Completed</span></div>
+<div class="jc"><div class="jnum">03</div><h4>Prompt Engineering</h4><p>Chain-of-thought, few-shot, zero-shot, and advanced AI interaction patterns.</p><span class="js jd">Completed</span></div>
+<div class="jc"><div class="jnum">04</div><h4>Kali Linux Toolset</h4><p>Nmap, Metasploit, Aircrack-ng, Burp Suite and penetration testing methodology.</p><span class="js jp">In Progress</span></div>
+<div class="jc"><div class="jnum">05</div><h4>AWS Cloud Services</h4><p>EC2, S3, IAM, Lambda, VPC and foundational cloud architecture on AWS.</p><span class="js jp">In Progress</span></div>
+<div class="jc"><div class="jnum">06</div><h4>Docker &amp; Containers</h4><p>Containerization, image management, Docker Compose and microservice deployment.</p><span class="js jp">In Progress</span></div>
+<div class="jc"><div class="jnum">07</div><h4>AI &amp; ML Foundations</h4><p>Supervised learning, neural networks, model training, evaluation and deployment.</p><span class="js jp">In Progress</span></div>
+<div class="jc"><div class="jnum">08</div><h4>Cloud Security</h4><p>IAM policies, encryption, compliance frameworks and zero-trust architecture.</p><span class="js jn">Up Next</span></div>
+</div>
+</section>
+
+<!-- CONTENT -->
+<section class="section" id="content">
+<div class="stag">// creative</div><h2 class="stitle">Content <em>Creation</em></h2><div class="sdiv"></div>
+<div class="cctop"><h3>Building a Dual Career: Tech + Content</h3>
+<p>Beyond code and terminals, Sudip is developing a presence as a content creator — producing funny and engaging content that connects with student and tech audiences. The goal is a dual career that merges technical expertise with creative expression.</p></div>
+<div class="ccgrid">
+<div class="ccc"><div class="cci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div>
+<h4>Funny &amp; Engaging Videos</h4><p>Creating relatable, humorous content that resonates with students and tech enthusiasts. Focused on high shareability and authentic storytelling.</p></div>
+<div class="ccc"><div class="cci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+<h4>Social Media Presence</h4><p>Sharing engaging posts about tech life, student experiences, and daily moments — building a consistent, authentic online brand.</p></div>
+<div class="ccc"><div class="cci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+<h4>Tech + Comedy Blend</h4><p>Merging cybersecurity, AI concepts, and student life into content that entertains and subtly educates simultaneously.</p></div>
+<div class="ccc"><div class="cci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+<h4>Growth &amp; Future Plans</h4><p>Actively growing the creator career alongside technical skills — long-term vision to build a community through genuine content.</p></div>
+</div>
+<div class="ccvis"><h4>The Vision</h4>
+<p>Sudip envisions a future where <strong>deep technical expertise</strong> and <strong>content creation</strong> coexist — building a personal brand that bridges technology education and genuine entertainment, with impact across both domains.</p></div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+<div class="stag">// connect</div><h2 class="stitle">Get In <em>Touch</em></h2><div class="sdiv"></div>
+<div class="conwrap">
+<div>
+<p style="color:var(--text2);font-size:13px;line-height:1.8;">Whether it's a <strong style="color:var(--text)">project collaboration</strong>, a technical discussion, or just saying hello — I'm always open to meaningful connections.</p>
+<div class="clinks">
+<a class="cl" href="mailto:csitfirstsem36@gmail.com"><div class="cli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="cll">Email</div><div class="clv">csitfirstsem36@gmail.com</div></div></a>
+<a class="cl" href="https://github.com/sudip655" target="_blank"><div class="cli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></div><div><div class="cll">GitHub</div><div class="clv">github.com/sudip655</div></div></a>
+<a class="cl" href="https://www.linkedin.com/in/sudip-pandey-6394a5396" target="_blank"><div class="cli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div><div><div class="cll">LinkedIn</div><div class="clv">linkedin.com/in/sudip-pandey-6394a5396</div></div></a>
+<div class="cl" style="cursor:default;"><div class="cli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="cll">Location</div><div class="clv">Butwal, Nepal</div></div></div>
+</div></div>
+<div>
+<div class="fg"><label class="fl">Name</label><input class="fi" id="fn" type="text" placeholder="Your full name"/></div>
+<div class="fg"><label class="fl">Email</label><input class="fi" id="fe" type="email" placeholder="your@email.com"/></div>
+<div class="fg"><label class="fl">Message</label><textarea class="fi" id="fm" placeholder="What is on your mind?"></textarea></div>
+<button class="fsend" onclick="send()">Send Message</button>
+<div class="okmsg" id="ok">Message sent. I will get back to you soon.</div>
+</div>
+</div>
+</section>
+
+</main>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav" id="bnav">
+<button class="bb active" onclick="go('home')" id="bn-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></button>
+<button class="bb" onclick="go('about')" id="bn-about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>About</span></button>
+<button class="bb" onclick="go('education')" id="bn-education"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span>Edu</span></button>
+<button class="bb" onclick="go('skills')" id="bn-skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Skills</span></button>
+<button class="bb" onclick="go('projects')" id="bn-projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Work</span></button>
+<button class="bb" onclick="go('leadership')" id="bn-leadership"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Lead</span></button>
+<button class="bb" onclick="go('journey')" id="bn-journey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>Learn</span></button>
+<button class="bb" onclick="go('content')" id="bn-content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg><span>Create</span></button>
+<button class="bb" onclick="go('contact')" id="bn-contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>Contact</span></button>
+</nav>
+
+<script>
+(function(){
+  var words=['CSIT Student','Cybersecurity Enthusiast','AI/ML Learner','Prompt Engineer','Future Cloud Engineer','Content Creator'];
+  var wi=0,ci=0,del=false,el=document.getElementById('typed');
+  function tick(){
+    var w=words[wi];
+    el.textContent=del?w.slice(0,ci-1):w.slice(0,ci+1);
+    if(!del){ci++;if(ci===w.length){del=true;setTimeout(tick,1700);return;}}
+    else{ci--;if(ci===0){del=false;wi=(wi+1)%words.length;}}
+    setTimeout(tick,del?45:88);
+  }
+  tick();
+})();
+
+function go(id){
+  document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active');});
+  document.querySelectorAll('.ni,.bb').forEach(function(b){b.classList.remove('active');});
+  var s=document.getElementById(id);if(s)s.classList.add('active');
+  var n=document.getElementById('ni-'+id);if(n)n.classList.add('active');
+  var b=document.getElementById('bn-'+id);if(b)b.classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='skills')setTimeout(ab,250);
+}
+var br=false;
+function ab(){
+  if(br)return;br=true;
+  document.querySelectorAll('.skf').forEach(function(b){b.style.width=b.getAttribute('data-w')+'%';});
+}
+function send(){
+  var n=document.getElementById('fn').value.trim();
+  var e=document.getElementById('fe').value.trim();
+  var m=document.getElementById('fm').value.trim();
+  if(!n||!e||!m){alert('Please fill in all fields.');return;}
+  var ok=document.getElementById('ok'
